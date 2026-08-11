@@ -18,14 +18,14 @@ import { useStoreData } from '../lib/dataStore';
 interface SidebarProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
-  isOpenMobile: boolean;
-  onCloseMobile: () => void;
+  isOpenMobile?: boolean;
+  onCloseMobile?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
   activeTab,
   setActiveTab,
-  isOpenMobile,
+  isOpenMobile = false,
   onCloseMobile,
 }) => {
   const { data } = useStoreData();
@@ -49,7 +49,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const handleSelectTab = (tab: ActiveTab) => {
     setActiveTab(tab);
-    onCloseMobile();
+    onCloseMobile?.();
   };
 
   return (
@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {isOpenMobile && (
         <div
           className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 lg:hidden"
-          onClick={onCloseMobile}
+          onClick={() => onCloseMobile?.()}
         />
       )}
 
@@ -86,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
 
             <button
-              onClick={onCloseMobile}
+              onClick={() => onCloseMobile?.()}
               className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
             >
               <X className="w-5 h-5" />

@@ -20,6 +20,7 @@ export function App() {
   const { data } = useStoreData();
   const [activeTab, setActiveTab] = useState<ActiveTab>('dashboard');
   const [isLocked, setIsLocked] = useState<boolean>(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
   
   // Search query state shared between Header and Estoque
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -62,11 +63,19 @@ export function App() {
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
         onLockScreen={() => setIsLocked(true)}
+        onOpenNewProduct={handleOpenNewProduct}
+        onOpenNewSale={() => handleOpenSaleModal()}
+        onToggleMobileSidebar={() => setIsMobileSidebarOpen(prev => !prev)}
       />
 
       <div className="flex-1 flex overflow-hidden">
         {/* Left Sidebar */}
-        <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Sidebar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          isOpenMobile={isMobileSidebarOpen}
+          onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        />
 
         {/* Main Content Viewport */}
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 max-w-7xl mx-auto w-full space-y-6">
