@@ -1,0 +1,6 @@
+{
+  "name": "Imperial Store – Gestão de Estoque",
+  "description": "Sistema de gestão de estoque, vendas, fornecedores, gastos, calculadora de lucro com IA e assistente inteligente para produtos digitais e assinaturas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
